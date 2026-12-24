@@ -1,3 +1,4 @@
+// Danh sách món: 0 = cà phê, 1 = matcha, 2 = tiramisu
 let products = [
     { name: "Cà phê sữa đá", price: 35000 },
     { name: "Matcha Latte", price: 55000 },
@@ -13,6 +14,7 @@ function formatMoney(number) {
 function addToCart(index) {
     let product = products[index];
 
+    // có rồi thì tăng số lượng
     for (let i = 0; i < cart.length; i++) {
         if (cart[i].name === product.name) {
             cart[i].quantity++;
@@ -21,6 +23,7 @@ function addToCart(index) {
         }
     }
 
+    // chưa có thì thêm mới
     cart.push({ name: product.name, price: product.price, quantity: 1 });
     showCart();
 }
